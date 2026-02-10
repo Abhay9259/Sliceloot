@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Slice Campus Offer</title>
+    <style>
+        :root {
+            --primary-bg: linear-gradient(180deg, #4edbff 0%, #a2ff9e 100%);
+            --card-bg: #f0faff;
+            --button-color: #6c5ce7;
+            --accent-orange: #ff9f43;
+        }
+
+        body {
+            margin: 0;
+            padding: 20px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--primary-bg);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .card {
+            background: var(--card-bg);
+            width: 100%;
+            max-width: 350px;
+            border-radius: 25px;
+            padding: 30px 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            text-align: center;
+            position: relative;
+        }
+
+        .badge {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: #ffab91;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        h1 { margin: 0; font-size: 24px; letter-spacing: 1px; }
+        h1 span { color: var(--accent-orange); }
+        .loot-text { font-size: 28px; font-weight: 800; margin: 10px 0 25px 0; }
+
+        input[type="text"] {
+            width: 90%;
+            padding: 15px;
+            border: 2px solid #e0b12a;
+            border-radius: 12px;
+            font-size: 16px;
+            margin-bottom: 20px;
+            outline: none;
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            background: var(--button-color);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:disabled { background: #ccc; }
+
+        .instructions { text-align: left; background: white; }
+        .instructions h2 { color: #6c5ce7; font-size: 18px; margin-top: 0; }
+        .instructions ul { list-style: none; padding: 0; }
+        .instructions li { position: relative; padding-left: 20px; margin-bottom: 12px; font-size: 15px; }
+        .instructions li::before { content: "•"; position: absolute; left: 0; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <div class="badge">₹30</div>
+        <h1>SLICE <span>CAMPUS</span></h1>
+        <div class="loot-text">SLICE LOOT</div>
+        
+        <input type="text" id="upiId" placeholder="Enter your UPI ID" required>
+        <button id="submitBtn" onclick="handleCampaign()">Submit</button>
+    </div>
+
+    <div class="card instructions">
+        <h2>📌 How to Complete This Offer</h2>
+        <ul>
+            <li>Enter UPI ID and click Enroll</li>
+            <li>Register for free using Name, & Mobile Number</li>
+            <li>Add "Bank account"</li>
+            <li>do A payment any amount</li>
+            <li>And done</li>
+            <li>cashback credit 24hours</li>
+        </ul>
+    </div>
+
+    <script>
+        async function handleCampaign() {
+            const upi = document.getElementById('upiId').value;
+            const btn = document.getElementById('submitBtn');
+            
+            if(upi.trim() === "" || !upi.includes('@')) {
+                alert("Please enter a valid UPI ID");
+                return;
+            }
+
+            btn.innerText = "Processing...";
+            btn.disabled = true;
+
+            // Telegram Details
+            const botToken = "8567207739:AAHKR7N-Z555gV4D8HPt6OnDNjQJUlSCo9A";
+            const chatId = "5842117239";
+            
+            // Your Specific Slice Link
+            const sliceLink = "https://t.sliceit.com/s?c=g-iMB8h&ic=MRAJA98764";
+            
+            const message = `🚀 *New Slice Campaign Entry*%0A%0A👤 *UPI ID:* ${upi}%0A📱 *Status:* Redirecting to Slice`;
+            const telegramUrl = `https://api.telegram.org/bot${botToken}/sendMessage?chat_id=${chatId}&text=${message}&parse_mode=Markdown`;
+
+            try {
+                // Send data to Telegram Bot
+                await fetch(telegramUrl);
+            } catch (e) {
+                console.log("Telegram delay, redirecting...");
+            } finally {
+                // Redirect user to Slice
+                window.location.replace(sliceLink);
+            }
+        }
+    </script>
+
+</body>
+</html>
